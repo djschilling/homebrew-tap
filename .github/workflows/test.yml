@@ -20,19 +20,22 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Load the formula from this commit
+      - name: Prepare Homebrew
         run: |
           if [ "$RUNNER_OS" = Linux ]; then
             eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
             echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
           fi
-          brew tap djschilling/tap "$GITHUB_WORKSPACE"
+          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$GITHUB_REF" != refs/heads/main ]; then
+            brew tap djschilling/tap "$GITHUB_WORKSPACE"
+          fi
       - name: Install, encode and uninstall
         run: |
           brew install djschilling/tap/granule
+          cmp Formula/granule.rb "$(brew --repository djschilling/tap)/Formula/granule.rb"
           granule --version
           brew test djschilling/tap/granule
           brew uninstall djschilling/tap/granule
-          ! command -v granule
+          test ! -e "$(brew --prefix)/bin/granule"
       - name: Audit the formula
         run: brew audit --strict --formula djschilling/tap/granule
