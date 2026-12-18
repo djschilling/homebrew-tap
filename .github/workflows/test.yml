@@ -26,9 +26,8 @@ jobs:
             eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
             echo "$(brew --prefix)/bin" >> "$GITHUB_PATH"
           fi
-          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$GITHUB_REF" != refs/heads/main ]; then
-            brew tap djschilling/tap "$GITHUB_WORKSPACE"
-          fi
+          # Use the exact revision under test, including on pull requests.
+          brew tap djschilling/tap "$GITHUB_WORKSPACE"
       - name: Install and encode
         run: |
           brew install djschilling/tap/granule
