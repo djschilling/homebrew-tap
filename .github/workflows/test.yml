@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, ubuntu-24.04]
+        os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     env:
@@ -28,8 +28,12 @@ jobs:
           fi
           # Use the exact revision under test, including on pull requests.
           brew tap djschilling/tap "$GITHUB_WORKSPACE"
+          brew trust --formula djschilling/tap/granule
       - name: Install and encode
         run: |
+          if [ "$RUNNER_OS/$RUNNER_ARCH" != "Linux/ARM64" ]; then
+            test -z "$(brew deps --include-build djschilling/tap/granule)"
+          fi
           brew install djschilling/tap/granule
           cmp Formula/granule.rb "$(brew --repository djschilling/tap)/Formula/granule.rb"
           granule --version
