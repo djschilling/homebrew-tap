@@ -3,7 +3,6 @@ class Granule < Formula
   desc "Encode WAV and raw PCM audio to MP3 with a Rust port of FLAME"
   homepage "https://github.com/djschilling/granule-mp3"
   url "https://github.com/djschilling/granule-mp3/releases/download/v0.1.0/granule-0.1.0-source.tar.gz"
-  version "0.1.0"
   sha256 "9c86176915bf08e550a2842d2bb9b3ace1e9069abe4b77dee365c2bd772ac501"
   license "LGPL-2.0-or-later"
 
