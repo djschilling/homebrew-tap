@@ -29,13 +29,15 @@ jobs:
           if [ "$GITHUB_EVENT_NAME" != push ] || [ "$GITHUB_REF" != refs/heads/main ]; then
             brew tap djschilling/tap "$GITHUB_WORKSPACE"
           fi
-      - name: Install, encode and uninstall
+      - name: Install and encode
         run: |
           brew install djschilling/tap/granule
           cmp Formula/granule.rb "$(brew --repository djschilling/tap)/Formula/granule.rb"
           granule --version
           brew test djschilling/tap/granule
-          brew uninstall djschilling/tap/granule
-          test ! -e "$(brew --prefix)/bin/granule"
       - name: Audit the formula
         run: brew audit --strict --formula djschilling/tap/granule
+      - name: Verify removal
+        run: |
+          brew uninstall djschilling/tap/granule
+          test ! -e "$(brew --prefix)/bin/granule"
