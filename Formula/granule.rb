@@ -6,35 +6,29 @@ class Granule < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.1.0/granule-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "45f37f259b2955e179bd4bcfd079e2bebcbff14d438e8c977aa6d3750b7a08a6"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.3.0/granule-0.3.0-aarch64-apple-darwin.tar.gz"
+      sha256 "3e97ece72c637e01bd180c768046e6cfa06d319764d9139d18d7fa82119031fd"
     end
     on_intel do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.1.0/granule-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "72a69930595c6bc15c8c46ef56e95c87dca59ccdc271d0ceb86ee6dc0065dd2d"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.3.0/granule-0.3.0-x86_64-apple-darwin.tar.gz"
+      sha256 "852dc233e7124c50bb755c8f2894e5be705467d3ca480303d6ccadfaa1d847d4"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.1.0/granule-0.1.0-source.tar.gz"
-      sha256 "9c86176915bf08e550a2842d2bb9b3ace1e9069abe4b77dee365c2bd772ac501"
-
-      depends_on "rust" => :build
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.3.0/granule-0.3.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "b81f1c5cd7224cde93bf1642285ba91848948370239234edc3a5601d363a611a"
     end
     on_intel do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.1.0/granule-0.1.0-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "130025c4b4b528c4b14fc121c05c08afd045b3e3a8c5430c0df014b02efdaca1"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.3.0/granule-0.3.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "4080044fd44b2c93e12cd2ac286b4fe7c76e98c9b2218910c9ca8ac4d8efe239"
     end
   end
 
   def install
-    if OS.linux? && Hardware::CPU.arm?
-      system "cargo", "install", *std_cargo_args, "--offline"
-    else
-      bin.install "granule"
-      doc.install "BUILD.txt", "COPYING", "LICENSING.md", "NOTICE.md"
-    end
+    bin.install "granule"
+    doc.install "BUILD.txt", "COPYING", "LICENSING.md", "NOTICE.md"
   end
 
   test do

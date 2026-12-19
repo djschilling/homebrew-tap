@@ -10,7 +10,9 @@ granule --version
 granule -b 96 input.wav output.mp3
 ```
 
-Homebrew installs a checksummed release binary on Apple Silicon, Intel Macs and x86-64 Linux. On ARM64 Linux, version 0.1.0 builds from the matching source archive with Rust. Use a 16-bit PCM WAV file or see the [usage guide](https://github.com/djschilling/granule-mp3/blob/main/docs/usage.md) for PCM pipes.
+Homebrew verifies and installs a prebuilt Granule binary on macOS and Linux, on both ARM64 and x86-64. No Rust toolchain is required.
+
+Granule 0.3.0 accepts 16-bit and 24-bit PCM and 32-bit float WAV files. See the [usage guide](https://github.com/djschilling/granule-mp3/blob/v0.3.0/docs/usage.md) for PCM pipes, progress reporting and metadata.
 
 Run `brew upgrade djschilling/tap/granule` to update or `brew uninstall djschilling/tap/granule` to remove it.
 

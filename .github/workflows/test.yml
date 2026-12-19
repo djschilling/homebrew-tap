@@ -31,9 +31,7 @@ jobs:
           brew trust --formula djschilling/tap/granule
       - name: Install and encode
         run: |
-          if [ "$RUNNER_OS/$RUNNER_ARCH" != "Linux/ARM64" ]; then
-            test -z "$(brew deps --include-build djschilling/tap/granule)"
-          fi
+          test -z "$(brew deps --include-build djschilling/tap/granule)"
           brew install djschilling/tap/granule
           cmp Formula/granule.rb "$(brew --repository djschilling/tap)/Formula/granule.rb"
           granule --version
