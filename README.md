@@ -12,7 +12,7 @@ granule -b 96 input.wav output.mp3
 
 Homebrew verifies and installs a prebuilt Granule binary on macOS and Linux, on both ARM64 and x86-64. No Rust toolchain is required.
 
-Granule 0.4.2 automatically uses AVX2 and FMA on compatible x86-64 CPUs. It accepts 16-bit and 24-bit PCM and 32-bit float WAV files. See the [usage guide](https://github.com/djschilling/granule-mp3/blob/v0.4.2/docs/usage.md) for PCM pipes, progress reporting and metadata.
+Granule 0.5.0 automatically uses AVX2 and FMA on compatible x86-64 CPUs. Encode WAV and RF64 files individually or in batches and add cover art and chapters. See the [usage guide](https://github.com/djschilling/granule-mp3/blob/v0.5.0/docs/usage.md) for PCM pipes, JSON statistics and podcast metadata.
 
 Run `brew upgrade djschilling/tap/granule` to update or `brew uninstall djschilling/tap/granule` to remove it.
 
