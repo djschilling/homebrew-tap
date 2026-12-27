@@ -6,23 +6,23 @@ class Granule < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.5.1/granule-0.5.1-aarch64-apple-darwin.tar.gz"
-      sha256 "9a247694e59fbff960cf3df905f379dd2c4c0ba49c7a878d2a445188b0ee2bca"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.6.0/granule-0.6.0-aarch64-apple-darwin.tar.gz"
+      sha256 "8a9ad42c30ca86635f155aab8455a8e3390633796b514948892f77e0d715f44e"
     end
     on_intel do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.5.1/granule-0.5.1-x86_64-apple-darwin.tar.gz"
-      sha256 "649d5d5b0659922c6fa34c54a7960a86d586d39a1be1f74935cc2cafdbb07f05"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.6.0/granule-0.6.0-x86_64-apple-darwin.tar.gz"
+      sha256 "074144876bd05fcf481e19d08747cb2ce9f53c0f9b0c42a3fe376519135732f6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.5.1/granule-0.5.1-aarch64-unknown-linux-gnu.tar.gz"
-      sha256 "6d30bbd7e777e1a873cef08192436d1c97f8a8cf42077c20a927447f56258d22"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.6.0/granule-0.6.0-aarch64-unknown-linux-gnu.tar.gz"
+      sha256 "488963c8ff4476592dad65b21ccf8e294fd001b3b76cbc7bf2cb24bc46bc0bf1"
     end
     on_intel do
-      url "https://github.com/djschilling/granule-mp3/releases/download/v0.5.1/granule-0.5.1-x86_64-unknown-linux-gnu.tar.gz"
-      sha256 "8ff039ffbd8720462143f4a7081aa60836ebe20c2e0bf78e45fb8cfea33bd295"
+      url "https://github.com/djschilling/granule-mp3/releases/download/v0.6.0/granule-0.6.0-x86_64-unknown-linux-gnu.tar.gz"
+      sha256 "17102faae8a3a3ba581166ee72535e9f01d4df2d4c93a576d0ebef7e00f2b573"
     end
   end
 
